@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SOURCE CODE ENCRYPTER BY ILLUSION EXPLORE</title>
+<link rel="icon" href="dhdhj.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#050816;color:#fff}
+body{display:flex;justify-content:center;padding:28px 14px;overflow-x:hidden;position:relative}
+body:before{content:"";position:fixed;inset:0;background:
+radial-gradient(circle at 15% 20%,rgba(0,110,255,.22),transparent 35%),
+radial-gradient(circle at 85% 75%,rgba(255,0,45,.20),transparent 35%),
+linear-gradient(120deg,#030712,#08152f 50%,#16040a);z-index:-2}
+body:after{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(0,140,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,0,50,.05) 1px,transparent 1px);background-size:35px 35px;animation:gridMove 12s linear infinite;z-index:-1;pointer-events:none}
+@keyframes gridMove{to{background-position:35px 35px}}
+.wrap{width:100%;max-width:520px}
+.logo{width:86px;height:86px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px;border:2px solid #087cff;box-shadow:0 0 24px rgba(0,124,255,.55),0 0 18px rgba(255,0,55,.35)}
+h1{text-align:center;margin:0;font-size:24px;font-weight:900;letter-spacing:1.8px;background:linear-gradient(90deg,#168cff,#fff,#ff1744);-webkit-background-clip:text;color:transparent;text-shadow:0 0 18px rgba(0,125,255,.22)}
+.sub{text-align:center;color:#aab8d0;font-size:11px;margin:8px 0 24px;letter-spacing:1.5px}
+.card{background:rgba(7,14,30,.88);border:1px solid rgba(0,126,255,.45);border-radius:20px;padding:20px;box-shadow:0 16px 50px rgba(0,0,0,.55),0 0 30px rgba(0,95,255,.12);backdrop-filter:blur(10px)}
+.filebox{border:1.5px dashed #168cff;border-radius:16px;padding:26px 16px;text-align:center;background:linear-gradient(145deg,rgba(0,110,255,.09),rgba(255,0,50,.07));box-shadow:inset 0 0 24px rgba(0,110,255,.06)}
+.filebox input{display:none}
+.file-icon{font-size:32px;color:#168cff;margin-bottom:10px;text-shadow:0 0 15px rgba(0,130,255,.7)}
+.file-name{font-size:14px;font-weight:800;word-break:break-all;color:#fff}
+.file-hint{font-size:11px;color:#8292ad;margin-top:7px}
+.choose{display:inline-block;margin-top:16px;background:linear-gradient(90deg,#006eff,#168cff);color:#fff;font-weight:900;border-radius:11px;padding:12px 20px;cursor:pointer;box-shadow:0 0 18px rgba(0,110,255,.32);transition:.2s}
+.choose:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.encrypt{width:100%;margin-top:15px;border:0;border-radius:12px;padding:14px;background:linear-gradient(90deg,#006eff,#ff1744);color:#fff;font-size:14px;font-weight:900;letter-spacing:.8px;cursor:pointer;box-shadow:0 8px 24px rgba(0,85,255,.25);transition:.2s}
+.encrypt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,0,55,.25)}
+.encrypt:disabled{opacity:.35;cursor:not-allowed}
+.channel{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:12px;border-radius:12px;background:rgba(255,0,55,.08);border:1px solid rgba(255,0,55,.45);color:#ff5572;text-decoration:none;font-size:12px;font-weight:800}
+.channel:hover{background:rgba(255,0,55,.15)}
+.status{text-align:center;color:#8fa2bf;font-size:11px;margin-top:14px;min-height:15px}
+.footer{text-align:center;color:#62718a;font-size:10px;margin-top:20px}
+.footer b{color:#ff3b5c}
+</style>
+
+<style>
+body {
+  background: #020617 !important;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0,110,255,.28), transparent 28%),
+    radial-gradient(circle at 85% 75%, rgba(255,0,55,.24), transparent 30%),
+    linear-gradient(135deg, #020617 0%, #06132c 48%, #10020a 100%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: .34;
+  background-image:
+    linear-gradient(rgba(0,150,255,.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,0,70,.18) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(500px) rotateX(58deg) translateY(0);
+  animation: gridMove 7s linear infinite;
+}
+@keyframes gridMove {
+  from { transform: perspective(500px) rotateX(58deg) translateY(0); }
+  to { transform: perspective(500px) rotateX(58deg) translateY(48px); }
+}
+.hd-particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hd-particles i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #22aaff;
+  box-shadow: 0 0 12px #22aaff, 0 0 22px #0077ff;
+  animation: particleFloat linear infinite;
+}
+.hd-particles i:nth-child(3n) {
+  background: #ff174d;
+  box-shadow: 0 0 12px #ff174d, 0 0 22px #ff003c;
+}
+@keyframes particleFloat {
+  from { transform: translateY(110vh) translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  to { transform: translateY(-15vh) translateX(80px); opacity: 0; }
+}
+.whatsapp-float {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  width: 50px;
+  height: 50px;
+  z-index: 99999;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: #071018;
+  border: 2px solid #20e86a;
+  box-shadow: 0 0 14px rgba(32,232,106,.8), 0 0 28px rgba(0,120,255,.45);
+  animation: waPulse 2s ease-in-out infinite;
+}
+.whatsapp-float svg {
+  width: 31px;
+  height: 31px;
+  display: block;
+}
+@keyframes waPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+</style>
+
+<style>
+.whatsapp-float img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+</style>
+
+<style id="wa-small-fix">
+.whatsapp-float {
+  position: fixed !important;
+  right: 12px !important;
+  bottom: 12px !important;
+  width: 42px !important;
+  height: 42px !important;
+  padding: 3px !important;
+  z-index: 99999 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.whatsapp-float img {
+  width: 34px !important;
+  height: 34px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+@media (max-width:480px) {
+  .whatsapp-float {
+    right: 10px !important;
+    bottom: 10px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .whatsapp-float img {
+    width: 32px !important;
+    height: 32px !important;
+  }
+}
+</style>
+</head>
+<body><div class="hd-particles" aria-hidden="true"><i style="left:0%;animation-duration:5s;animation-delay:-0s"></i><i style="left:7%;animation-duration:6s;animation-delay:-1s"></i><i style="left:14%;animation-duration:7s;animation-delay:-2s"></i><i style="left:21%;animation-duration:8s;animation-delay:-3s"></i><i style="left:28%;animation-duration:9s;animation-delay:-4s"></i><i style="left:35%;animation-duration:10s;animation-delay:-5s"></i><i style="left:42%;animation-duration:11s;animation-delay:-6s"></i><i style="left:49%;animation-duration:5s;animation-delay:-7s"></i><i style="left:56%;animation-duration:6s;animation-delay:-0s"></i><i style="left:63%;animation-duration:7s;animation-delay:-1s"></i><i style="left:70%;animation-duration:8s;animation-delay:-2s"></i><i style="left:77%;animation-duration:9s;animation-delay:-3s"></i><i style="left:84%;animation-duration:10s;animation-delay:-4s"></i><i style="left:91%;animation-duration:11s;animation-delay:-5s"></i><i style="left:98%;animation-duration:5s;animation-delay:-6s"></i><i style="left:5%;animation-duration:6s;animation-delay:-7s"></i><i style="left:12%;animation-duration:7s;animation-delay:-0s"></i><i style="left:19%;animation-duration:8s;animation-delay:-1s"></i><i style="left:26%;animation-duration:9s;animation-delay:-2s"></i><i style="left:33%;animation-duration:10s;animation-delay:-3s"></i><i style="left:40%;animation-duration:11s;animation-delay:-4s"></i><i style="left:47%;animation-duration:5s;animation-delay:-5s"></i><i style="left:54%;animation-duration:6s;animation-delay:-6s"></i><i style="left:61%;animation-duration:7s;animation-delay:-7s"></i><i style="left:68%;animation-duration:8s;animation-delay:-0s"></i><i style="left:75%;animation-duration:9s;animation-delay:-1s"></i><i style="left:82%;animation-duration:10s;animation-delay:-2s"></i><i style="left:89%;animation-duration:11s;animation-delay:-3s"></i><i style="left:96%;animation-duration:5s;animation-delay:-4s"></i><i style="left:3%;animation-duration:6s;animation-delay:-5s"></i><i style="left:10%;animation-duration:7s;animation-delay:-6s"></i><i style="left:17%;animation-duration:8s;animation-delay:-7s"></i><i style="left:24%;animation-duration:9s;animation-delay:-0s"></i><i style="left:31%;animation-duration:10s;animation-delay:-1s"></i></div>
+<div class="wrap">
+  <img class="logo" src="ghshshsh.png" alt="r">
+  <h1>SOURSE CODE ENCRYPTER</h1>
+  <div class="sub">SECURE YOUR FILE</div>
+
+  <div class="card">
+    <div class="filebox">
+      <div class="file-icon">⬆</div>
+      <div class="file-name" id="fileName">No file selected</div>
+      <div class="file-hint">HTML • CSS • JavaScript</div>
+      <label class="choose" for="fileInput">UPLOAD FILE</label>
+      <input id="fileInput" type="file" accept=".html,.htm,.css,.js,text/html,text/css,application/javascript">
+    </div>
+
+    <button id="encryptBtn" class="encrypt" disabled>SECURE &amp; DOWNLOAD</button>
+    <div id="status" class="status"></div>
+
+    
+  </div>
+
+  <div class="footer">©2026 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘<b>ILLUSION EXPLORE</b></div>
+</div>
+
+<script>
+let selectedFile=null;
+
+const input=document.getElementById('fileInput');
+const fileName=document.getElementById('fileName');
+const encryptBtn=document.getElementById('encryptBtn');
+const status=document.getElementById('status');
+
+input.addEventListener('change',()=>{
+  selectedFile=input.files && input.files[0] ? input.files[0] : null;
+  fileName.textContent=selectedFile ? selectedFile.name : 'No file selected';
+  encryptBtn.disabled=!selectedFile;
+  status.textContent='';
+});
+
+function percentEncode(text){
+  // Keep the original tool's basic reversible encoding concept,
+  // but safely handle Unicode.
+  return encodeURIComponent(text);
+}
+
+function outputName(name){
+  const i=name.lastIndexOf('.');
+  const base=i>0?name.slice(0,i):name;
+  return base + '-encrypted' + '.html';
+}
+
+encryptBtn.addEventListener('click',async()=>{
+  if(!selectedFile) return;
+  encryptBtn.disabled=true;
+  status.textContent='Encrypting...';
+
+  try{
+    const text=await selectedFile.text();
+    const encoded=percentEncode(text);
+
+    const encrypted =
+`<!doctype html>
+<html>
+<head><meta charset="UTF-8"><title>Encrypted File</title></head>
+<body>
+<script>
+document.write(decodeURIComponent(${JSON.stringify(encoded)}));
+<\/script>
+
+<a class="whatsapp-float" href="https://chat.whatsapp.com/=cl&p=a&mlu=0"
+   target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+  <img src="" alt="WhatsApp">
+</a>
+</body>
+</html>`;
+
+    const blob=new Blob([encrypted],{type:'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=outputName(selectedFile.name);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+    status.textContent='Encrypted file downloaded.';
+  }catch(e){
+    status.textContent='Encryption failed.';
+  }finally{
+    encryptBtn.disabled=false;
+  }
+});
+</script>
+</body>
+</html><!--MHPAYLOAD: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-->

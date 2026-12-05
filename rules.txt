@@ -1,0 +1,60 @@
+
+
+🔐 How to Create a Gallery RAT for Android — Educational Demo & Security Research
+
+      
+       
+        
+         
+           Firbase rules hai
+
+
+
+{
+  "rules": {
+    ".read": true,
+    ".write": true
+  }
+}
+
+
+
+
+
+
+🔐 How to Create a Gallery RAT for Android — Educational Demo & Security Research
+
+
+
+👥 Telegram Group: https://t.me/illusion5kk
+
+📢 Telegram Channel: https://t.me/illusion5kviews
+
+▶️ YouTube: https://www.youtube.com/@illusion5kviews
+
+THREE STEPS — VIDEO SETUP
+
+FIRST STEP
+
+Firebase Account Banao → Project Create Karo → Project Overview Par Jao → Database Par Click Karo → Realtime Database Select Karo → Security Par Click Karo → Authentication Par Jao → Google Enable Karo → Anonymous Enable Karo → Email Enable Karo → Back Aao → Web App Par Click Karo → Create Karo → Firebase Ka "const" Data Milega → Copy Kar Lo
+
+SECOND STEP
+
+Firebase Data Copy Kiya Hai → MT Manager Me Jao → User Panel Ko View Karo → Resource Par Click Karo → "strings.xml" Me Jao → Strings Me Data Dekho → Check Karo → Fill Karo
+
+THIRD STEP
+
+Admin Panel Open Karo → Show Key Par Click Karo → Key Paste Karo → Firebase Ka Copy Kiya Hua "const" Data Bhi Fill Karo → Check Karo → OK → DONE ✅
+
+
+📱 GALLERY SECURITY LAB
+
+Android gallery-security testing project for authorized environments.
+
+• Media-permission testing
+• Gallery access behavior analysis
+• File-management security checks
+• Permission & privacy monitoring
+• Educational malware-analysis lab
+
+⚠️ Use only on devices and test environments where you have explicit permission.
